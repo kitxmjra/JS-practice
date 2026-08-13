@@ -1,5 +1,6 @@
 var backValue = 0, 
-    operation = '';
+    operation = '',
+    hasDot = false;
 
 
 /*
@@ -9,12 +10,6 @@ var backValue = 0,
 
 function addDigit( btn ) {
     let display = document.getElementById('display'); // найти Input id='display'
-
-    if(btn.value == '.') {
-        if(display.value.indexOf('.') == -1) { 
-            display.value += '.';
-        } return;
-    }
     
     if(display.value == 0 || operation == '='){
         display.value = btn.value;
@@ -25,9 +20,26 @@ function addDigit( btn ) {
     }
 }
 
+function setDot() {
+    if(hasDot) {
+        return;
+    }
+    let display = document.getElementById('display');   
+    hasDot = true;
+    if(operation == "=") {
+        display.value = '0.';
+        operation = ''
+    } else {
+        display.value += '.';
+    }
+}
 function backSpace(){
     let display = document.getElementById('display'),
         len = display.value.length;
+
+    if(display.value[len - 1] === '.' ) {
+        hasDot = false;
+    } 
     
     display.value = display.value.substr(0, len - 1); // 1234 => 123
 
@@ -39,6 +51,7 @@ function clearDisplay(){
     document.getElementById('display').value = 0;
     backValue = 0;
     operation = '';
+    hasDot = false;
 }
 
 function calcOperation(value){
@@ -86,6 +99,7 @@ function setOperation(oper){
     operation = oper;
     backValue = value;
     display.value = 0;
+    hasDot = false;
 }
 
 function enterCalc() {
@@ -101,4 +115,5 @@ function enterCalc() {
 
 function clearEntry() {
       document.getElementById('display').value = 0;
+      hasDot = false;
 }
