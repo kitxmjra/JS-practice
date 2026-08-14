@@ -11,7 +11,7 @@ var backValue = 0,
 function addDigit( btn ) {
     let display = document.getElementById('display'); // найти Input id='display'
     
-    if(display.value == 0 || operation == '='){
+    if(display.value === '0' || operation == '='){
         display.value = btn.value;
         if(operation == '=')
             operation = '';
