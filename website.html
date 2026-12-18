@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="TeamFlow.js" defer></script>
+</head>
+<body>
+  <h1>TeamFlow</h1>
+
+  <section>
+    <h2>Telemetry</h2>
+    <div id="stats"></div>
+  </section>
+
+  <section>
+    <h2>Team</h2>
+    <form id="member-form">
+      <input type="text" id="member-name" placeholder="Name" required>
+      <select id="member-role" required>
+        <option value="" selected disabled hidden>Level</option>
+        <option>Junior</option>
+        <option>Middle</option>
+        <option>Senior</option>
+      </select>
+      <button type="submit">Add developer</button>
+    </form>
+    <p class="error" id="member-error" role="alert"></p>
+    <div id="members"></div>
+  </section>
+
+  <section>
+    <h2>Tasks</h2>
+    <form id="task-form">
+      <input type="text" id="task-name" placeholder="Task name" required>
+      <input type="number" id="task-hours" min="1" max="8" value="2" aria-label="Hours">
+      <select id="task-assignee" aria-label="Executor"></select>
+      <button type="submit">Add task</button>
+    </form>
+    <p class="error" id="task-error" role="alert"></p>
+    <div id="tasks"></div>
+  </section>
+
+  <section>
+    <h2>Event log</h2>
+    <ul id="log"></ul>
+  </section>
+</body>
+</html>
